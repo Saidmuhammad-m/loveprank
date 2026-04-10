@@ -1,94 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Be My Girlfriend?</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Girlfriend? 💖</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial;
-            background: linear-gradient(135deg, #ff4d6d, #ff758c);
-            color: white;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff4d6d, #ff9a9e);
+    color: white;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
 
-        /* CONTAINER */
-        .container {
-            text-align: center;
-            background: rgba(255,255,255,0.1);
-            padding: 25px;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 0 30px rgba(0,0,0,0.3);
-            position: relative;
-            width: 90%;
-            max-width: 350px;
-        }
+/* BOX */
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(0,0,0,0.3);
+    position: relative;
+    width: 90%;
+    max-width: 350px;
+}
 
-        /* TITLE */
-        h1 {
-            font-size: 22px;
-            margin-bottom: 20px;
-        }
+/* TITLE */
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
 
-        /* BUTTON */
-        button {
-            padding: 12px 20px;
-            margin: 8px;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            cursor: pointer;
-        }
+/* BUTTON */
+button {
+    padding: 12px 22px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-        /* YES */
-        .yes {
-            background: #00ff88;
-            color: black;
-        }
+/* YES */
+.yes {
+    background: #00ff88;
+    color: black;
+}
+.yes:hover {
+    transform: scale(1.1);
+}
 
-        /* NO */
-        .no {
-            background: black;
-            color: white;
-            position: absolute;
-        }
+/* NO */
+.no {
+    background: black;
+    color: white;
+    position: absolute;
+}
+.no:hover {
+    transform: rotate(10deg);
+}
 
-        /* HEART */
-        .heart {
-            position: absolute;
-            font-size: 35px;
-            animation: float 3s linear forwards;
-        }
+/* HEART */
+.heart {
+    position: absolute;
+    font-size: 30px;
+    animation: float 4s linear forwards;
+}
 
-        @keyframes float {
-            0% {
-                transform: translateY(0) scale(1);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-600px) scale(1.5);
-                opacity: 0;
-            }
-        }
+@keyframes float {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-700px) scale(1.7);
+        opacity: 0;
+    }
+}
 
-        /* DEV LINK */
-        .dev {
-            position: fixed;
-            bottom: 10px;
-            right: 10px;
-            font-size: 11px;
-            color: white;
-            opacity: 0.7;
-            text-decoration: none;
-        }
-    </style>
+/* FOOTER */
+.dev {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-size: 11px;
+    color: white;
+    opacity: 0.7;
+    text-decoration: none;
+}
+</style>
 </head>
 
 <body>
@@ -105,52 +112,61 @@
 </a>
 
 <script>
-    let noBtn = document.getElementById("noBtn");
-    let box = document.getElementById("box");
-    let title = document.getElementById("title");
+let noBtn = document.getElementById("noBtn");
+let box = document.getElementById("box");
+let title = document.getElementById("title");
 
-    let messages = [
-        "Are you sure? 🤨",
-        "Think again 😂",
-        "You can’t escape 😈",
-        "Try harder 😜",
-        "No is not an option 😏"
-    ];
+let messages = [
+    "Are you sure? 🤨",
+    "Think again 😂",
+    "You can’t escape 😈",
+    "Try harder 😜",
+    "No is not an option 😏",
+    "Still no? 😭"
+];
 
-    // 🔥 MOBILE + PC WORK
-    noBtn.addEventListener("click", moveButton);
-    noBtn.addEventListener("touchstart", moveButton);
+// ❗ FIXED VERSION (yozuv ustiga chiqmaydi)
+function moveButton(){
+    let paddingTop = 90; // title ostidan boshlanadi
 
-    function moveButton(){
-        let x = Math.random() * (box.offsetWidth - 80);
-        let y = Math.random() * (box.offsetHeight - 40);
+    let x = Math.random() * (box.offsetWidth - noBtn.offsetWidth);
+    let y = paddingTop + Math.random() * (box.offsetHeight - paddingTop - noBtn.offsetHeight);
 
-        noBtn.style.left = x + "px";
-        noBtn.style.top = y + "px";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
 
-        title.innerText = messages[Math.floor(Math.random() * messages.length)];
+    title.innerText = messages[Math.floor(Math.random() * messages.length)];
+}
+
+// PC + MOBILE
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+// YES bosilganda
+function yesClick(){
+    document.body.innerHTML = `
+        <h1 style="text-align:center; margin-top:40vh;">
+            I KNEW IT 😎💖 <br> 
+            You made me the happiest! 💕
+        </h1>
+    `;
+
+    for(let i=0;i<100;i++){
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.className = "heart";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),4000);
     }
 
-    // YES bosilganda
-    function yesClick(){
-        document.body.innerHTML = "<h1 style='text-align:center;'>I KNEW IT 😎💖</h1>";
-
-        for(let i=0;i<80;i++){
-            let heart = document.createElement("div");
-            heart.innerHTML = "💖";
-            heart.className = "heart";
-
-            heart.style.left = Math.random() * window.innerWidth + "px";
-            heart.style.top = window.innerHeight + "px";
-
-            document.body.appendChild(heart);
-
-            setTimeout(()=>heart.remove(),3000);
-        }
-
-        let audio = new Audio("https://www.soundjay.com/buttons/sounds/button-3.mp3");
-        audio.play();
-    }
+    let audio = new Audio("https://www.soundjay.com/buttons/sounds/button-3.mp3");
+    audio.play();
+}
 </script>
 
 </body>
